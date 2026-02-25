@@ -43,6 +43,18 @@ function library.add_list(file_name)
   end
 end
 
+function library.deduplicate()
+  local duplicates = {}
+  for k,v in pairs(prompts.by_id) do
+    if duplicates[v] then
+      print(k .. " is a duplicate of " .. duplicates[v] .. " and will be removed.")
+      prompts.by_id[k] = nil
+    else
+      duplicates[v] = k
+    end
+  end
+end
+
 
 
 local func = arg[1]

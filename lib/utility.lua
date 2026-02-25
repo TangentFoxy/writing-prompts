@@ -329,7 +329,8 @@ end
 utility.save_json = function(json_data, file_name)
   return utility.open(file_name, "w", function(file)
     local json = utility.require("dkjson")
-    return file:write(json.encode(json_data, { indent = true }))
+    file:write(json.encode(json_data, { indent = true }))
+    file:write("\n")
   end)
 end
 
