@@ -55,6 +55,20 @@ function library.deduplicate()
   end
 end
 
+function library.remove(id)
+  prompts.by_id[id] = nil
+  print(id .. " removed.")
+end
+
+function library.random()
+  local list = {}
+  for k,v in pairs(prompts.by_id) do
+    list[#list+1] = v
+  end
+  local choice = math.random(1, #list)
+  print(list[choice])
+end
+
 
 
 local func = arg[1]
@@ -66,8 +80,8 @@ if func then
   end
   library[func](text)
 else
-  -- TODO help text
-  return 1
+  library.random()
+  os.exit(0)
 end
 
 utility.save_json(prompts, "data.json")
